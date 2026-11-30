@@ -1004,3 +1004,39 @@ window.atlasNewGIStudies = [
     ]
   }
 ];
+
+// Bahado-Singh et al. (2011), Table 3. Each pair is mean GI and its standard error.
+// Each cultivar and preparation retains a separate food key.
+{
+  const url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC3205609/#tab3";
+  const methods = [
+    ["水煮", "Boiled"], ["油炸", "Fried"], ["烤箱烤", "Oven-baked"], ["炭烤", "Charcoal-roasted"]
+  ];
+  const cultivars = [
+    ["多尔", "Dor", [47,3], [76,4], [83,6], [86,4]],
+    ["夸特马利恩", "Quarter Million", [49,4], [70,6], [94,3], [91,2]],
+    ["黄腹", "Yellow Belly", [50,3], [72,4], [86,2], [85,2]],
+    ["甘贾", "Ganja", [41,5], [69,3], [82,3], [79,4]],
+    ["沃森", "Watson", [43,4], [67,4], [85,2], [87,2]],
+    ["克拉伦登", "Clarendon", [46,5], [73,3], [83,3], [81,4]],
+    ["明达", "Minda", [49,4], [68,3], [91,3], [89,3]],
+    ["麦克女士", "Ms Mac", [45,3], [63,2], [87,4], [85,4]],
+    ["尤斯塔斯", "Eustace", [49,5], [77,4], [93,5], [93,2]],
+    ["陆上火焰", "Fire on Land", [46,4], [75,3], [87,4], [90,3]]
+  ];
+  window.atlasNewGIStudies.push({
+    id:"gi-jamaica-sweet-potato", url,
+    zh:"牙买加红薯 · 十个品种与四种做法（2011）",
+    en:"Jamaican sweet potatoes · Ten cultivars and four cooking methods (2011)",
+    authors:"P. S. Bahado-Singh et al.", doi:"10.1155/2011/584832",
+    license:"CC BY 3.0", licenseUrl:"https://creativecommons.org/licenses/by/3.0/",
+    rows:cultivars.flatMap(([zhName,cultivar,...values])=>methods.map((method,i)=>({
+      zh:method[0]+"红薯（"+zhName+"品种）", en:method[1]+" sweet potato ("+cultivar+")",
+      category:"vegetable", region:"Jamaica", cultivar, method,
+      originalLabel:cultivar, locator:"Table 3", locatorZh:"表 3",
+      cohort:"10 healthy adults without diabetes", cohortZh:"10 名无糖尿病的健康成人",
+      portion:"50 g available carbohydrate per test portion", portionZh:"每份含 50 克可利用碳水化合物",
+      gi:values[i][0], sem:values[i][1], n:10
+    })))
+  });
+}

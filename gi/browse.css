@@ -173,3 +173,10 @@
   .bar nav {margin-inline-start:auto;gap:8px}
   #language {padding-inline:8px}
 }
+
+.mixedGiSummary {display:grid;gap:.35rem;min-width:0}
+.mixedGiSummary>small {color:var(--ink);font-size:.85rem}
+.prepComparison {width:100%;table-layout:fixed;margin:.75rem 0;font-variant-numeric:tabular-nums}
+.prepComparison caption {text-align:start;font-weight:600;padding:.4rem 0}
+.prepComparison :is(th,td) {padding:.4rem .2rem;text-align:center;overflow-wrap:anywhere}
+.prepComparison .currentPrep {background:#e4eee3;font-weight:700}

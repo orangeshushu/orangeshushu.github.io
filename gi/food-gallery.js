@@ -180,6 +180,10 @@ function foodCard(group, rows, minute, gaps) {
   } else {
     visual='<span class="giSummary giGrouped">'+t("查看 GI 分组结果","View GI group results")+'</span>';
   }
+  if(values.length && giBandKey(min)!==giBandKey(max)) {
+    const spread=Number((max-min).toFixed(10));
+    visual='<span class="mixedGiSummary">'+visual+'<small>'+t("最高与最低相差 "+spread+" 个 GI 点","Highest and lowest differ by "+spread+" GI points")+'</small></span>';
+  }
   return '<button type="button" class="foodTile" aria-haspopup="dialog" data-open-food="'+esc(group.key)+'">'+
     '<span class="tileHead">'+photo+'<span class="tileName">'+esc(foodName(group))+'</span>'+badge+'</span>'+visual+'</button>';
 }
@@ -451,6 +455,15 @@ function relatedCurves(group) {
     related.map(g=>'<button type="button" data-related="'+esc(g.key)+'">'+esc(foodName(g))+'</button>').join("")+'</div>';
 }
 
+function preparationComparison(group,sources) {
+  const row=group.rows.find(r=>r.cultivar && r.method);
+  if(!row) return "";
+  const peers=sources.get(row.source).rows.filter(r=>r.cultivar===row.cultivar);
+  const cells=peers.map(r=>'<th scope="col">'+esc(t(...r.method))+'</th>').join("");
+  const values=peers.map(r=>'<td'+(r.en===row.en?' class="currentPrep"':'')+'>'+r.gi+' ± '+r.sem+'</td>').join("");
+  return '<table class="prepComparison"><caption>'+t("同品种四种做法 · 平均 GI ± 标准误","Four preparations of this cultivar · mean GI ± standard error")+'</caption><thead><tr>'+cells+'</tr></thead><tbody><tr>'+values+'</tr></tbody></table>';
+}
+
 function openFood(key) {
   const group=foodCatalogue().groups.get(key);
   if (!group) return;
@@ -471,7 +484,7 @@ function openFood(key) {
   const photo=img?'<figure class="drawerPhoto"><img src="'+esc(img.src)+'" alt="'+esc(english?img.foodEn:zhStudyText(img.foodZh))+'"><figcaption>'+
     (img.kind==="ingredient"?t("食材示意","Ingredient illustration"):t("食物示意","Food illustration"))+' · '+esc(english?img.foodEn:zhStudyText(img.foodZh))+' · '+link(esc(img.url),t("图片原页","Original photo"))+'</figcaption><details><summary>'+t("图片署名与许可","Photo credit and license")+'</summary><small>'+link(esc(img.url),esc(img.title))+' · '+esc(img.author)+' · '+link(esc(img.licenseUrl),esc(img.license))+(img.changes?' · '+esc(changesText):"")+'</small></details></figure>':"";
   const curveSection='<section class="drawerSection"><h3>'+t("餐后血糖曲线","Post-meal glucose curve")+'</h3>'+select+'<div id="seriesBody">'+(group.series.length?renderSeries(group.series[0]):'<p>'+t("本站尚未收录此做法的分时血糖读数。GI 衡量一段时间内的相对血糖反应，单个 GI 值无法推算餐后 1 小时或 2 小时的血糖。","Time-point readings for this preparation are unavailable here. GI summarizes a relative glucose response over time. A GI value alone cannot yield a 1- or 2-hour glucose level.")+'</p>'+relatedCurves(group))+'</div></section>';
-  const giSection=(gis?'<section class="drawerSection"><h3>'+t("血糖生成指数（GI）","Glycemic index (GI)")+'</h3><p class="foodSource">'+t("葡萄糖参考值为 100。范围取各条记录的最低值和最高值；不同做法、人群和研究可能得到不同结果。","Glucose reference = 100. A range shows the lowest and highest reported values. Preparations, study groups and results may differ.")+'</p>'+giGuide()+gis+'</section>':"");
+  const giSection=(gis?'<section class="drawerSection"><h3>'+t("血糖生成指数（GI）","Glycemic index (GI)")+'</h3><p class="foodSource">'+t("葡萄糖参考值为 100。范围取各条记录的最低值和最高值；不同做法、人群和研究可能得到不同结果。","Glucose reference = 100. A range shows the lowest and highest reported values. Preparations, study groups and results may differ.")+'</p>'+giGuide()+preparationComparison(group,sourcesMap)+gis+'</section>':"");
   dialog.innerHTML='<div class="drawerTop"><div class="drawerHeading"><small>'+esc(categoryName(group.category))+'</small><h2 id="drawerTitle">'+esc(foodName(group))+'</h2></div><button id="closeFood" autofocus>'+t("关闭","Close")+'</button></div>'+
     (group.series.length?curveSection+giSection:giSection+curveSection)+photo;
   if(select) $("seriesSelect").onchange=e=>$("seriesBody").innerHTML=renderSeries(group.series[Number(e.target.value)]);

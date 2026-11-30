@@ -110,7 +110,7 @@ function render(){
   $("sourcesList").innerHTML=items.map(([type,name,desc,rights,links])=>'<details class="sourceEntry"><summary>'+esc(english?name:zhStudyText(name))+' · '+esc(type)+'</summary><p>'+esc(english?desc:zhStudyText(desc))+'</p>'+(rights?'<p class="rights">'+esc(english?rights:zhStudyText(rights))+'</p>':'')+'<div class="sourceLinks">'+links.map(([url,label])=>link(url,label)).join("")+'</div></details>').join("");
   $("navSources").onclick=()=>{$("sourceRail").open=true};
   if(location.hash==="#sources") $("sourceRail").open=true;
-  $("footNote").textContent=t("公开研究数据 · 2026-11-22","Public research data · 2026-11-22");
+  $("footNote").textContent=t("公开研究数据 · 2026-11-29","Public research data · 2026-11-29");
 
 }
 $("language").onclick=()=>{english=!english;const url=new URL(location.href);if(english)url.searchParams.set("lang","en");else url.searchParams.delete("lang");history.replaceState(null,"",url);render();if($("foodDialog").open)openFood(url.searchParams.get("food"))};
