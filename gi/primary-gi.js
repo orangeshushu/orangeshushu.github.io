@@ -1040,3 +1040,34 @@ window.atlasNewGIStudies = [
     })))
   });
 }
+
+window.atlasNewGIStudies.push({
+  "id": "gi-steamed-sweet-potato-2012",
+  "zh": "蒸红薯试验 · 艾伦等（2012）",
+  "en": "Steamed sweet potato · Allen et al. (2012)",
+  "url": "https://www.ars.usda.gov/ARSUserFiles/60701000/Sweetpotato%20Publications/s141.pdf",
+  "title": "Glycemic Index of Sweet Potato as Affected by Cooking Methods",
+  "authors": "Allen, Corbitt, Maloney, Butt, Truong",
+  "doi": "10.2174/1874288201206010001",
+  "license": "CC BY-NC 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc/3.0/",
+  "rows": [
+    {
+      "zh": "蒸红薯（博勒加德品种，冷藏复热，去皮）",
+      "en": "Steamed sweet potato (Beauregard, chilled and reheated flesh)",
+      "gi": 63,
+      "sem": 3.6,
+      "n": 12,
+      "originalLabel": "Steamed / Flesh",
+      "locator": "Table 1, p. 7; preparation pp. 4–5; portion p. 6",
+      "locatorZh": "第 7 页表 1；制备方法见第 4–5 页，份量见第 6 页",
+      "region": "USA",
+      "portion": "148 g flesh; 25 g available carbohydrate; steamed 45 min, refrigerated at 4–6°C for up to one week, microwaved 1 min before serving",
+      "portionZh": "红薯肉 148 克，含 25 克可利用碳水；蒸 45 分钟，4–6℃ 冷藏最长一周，食用前微波复热 1 分钟",
+      "cohort": "Healthy adults without diabetes (n = 12)",
+      "cohortZh": "无糖尿病健康成人（12 人）",
+      "category": "vegetable",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/60701000/Sweetpotato%20Publications/s141.pdf#page=7"
+    }
+  ]
+});

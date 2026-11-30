@@ -157,10 +157,10 @@ function simulatorView() {
   const figureLink=figureUrl && figureUrl!==ref.study.url
     ? ' · '+link(figureUrl,t("核对原文图表","View source figure or table"))
     : "";
-  const shortcuts=foods.filter(f=>f.normal?.row.shortcut);
+  const shortcuts=foods.filter(f=>(f.normal||f.t2d)?.row.shortcut);
   const quickLinks=shortcuts.map(f=>{
-    const group=f.t2d?"both":"normal",label=titleOf(f.normal.row.shortcut);
-    return '<button type="button" data-sim-shortcut="'+esc(f.key)+'" aria-pressed="'+(food.key===f.key&&simState.cohort===group)+'">'+esc(label)+' <small>'+ (f.t2d?t("双组","Both groups"):t("仅无糖尿病组","Without diabetes only"))+'</small></button>';
+    const group=f.normal&&f.t2d?"both":f.t2d?"t2d":"normal",label=titleOf((f.normal||f.t2d).row.shortcut);
+    return '<button type="button" data-sim-shortcut="'+esc(f.key)+'" aria-pressed="'+(food.key===f.key&&simState.cohort===group)+'">'+esc(label)+' <small>'+ (group==="both"?t("双组","Both groups"):group==="t2d"?t("仅 2 型糖尿病组","Type 2 diabetes only"):t("仅无糖尿病组","Without diabetes only"))+'</small></button>';
   }).join("");
   $("work").innerHTML='<h2>'+t("餐后血糖模拟器","Post-meal glucose simulator")+'</h2><p class="sub">'+t("用同一个餐前值，看看不同研究人群吃同一份食物后的血糖变化。","Start from one pre-meal glucose value and explore how study groups responded to the same test portion.")+'</p>'+
     '<div class="simShortcuts" role="group" aria-label="'+t("常见谷物和薯类","Frequently eaten grains and tubers")+'">'+quickLinks+'</div>'+
@@ -178,7 +178,7 @@ function simulatorView() {
     if(!button)return;
     const selected=shortcuts.find(f=>f.key===button.dataset.simShortcut);
     simState.key=selected.key;
-    simState.cohort=selected.t2d?"both":"normal";
+    simState.cohort=selected.normal&&selected.t2d?"both":selected.t2d?"t2d":"normal";
     simulatorView();
     $("work").querySelector('.simShortcuts [aria-pressed="true"]').focus({preventScroll:true});
   };

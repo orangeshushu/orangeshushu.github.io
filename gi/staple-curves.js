@@ -1214,3 +1214,66 @@ window.atlasStapleStudies = [
     "noteEn": "The type 2 diabetes curve uses the better-controlled subgroup in panel B."
   }
 ];
+
+window.atlasStapleStudies.push({
+  "id": "dhaka-pumpkin-2011-t2d",
+  "zh": "达卡 · 南瓜 · 2 型糖尿病成人",
+  "en": "Dhaka · Pumpkin · Adults with type 2 diabetes",
+  "url": "https://academicjournals.org/journal/IJNAM/article-full-text-pdf/BD90D4E4710",
+  "dataUrl": "https://academicjournals.org/journal/IJNAM/article-full-text-pdf/BD90D4E4710#page=4",
+  "unit": "mmol/L",
+  "measure": "absolute",
+  "evidenceKind": "table",
+  "cohort": "t2d",
+  "minutes": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    90,
+    120,
+    150,
+    180
+  ],
+  "foodSection": "grainTubers",
+  "methodZh": "Fatema 等（2011），10 名 2 型糖尿病成人，平均糖化血红蛋白 6.6%。隔夜空腹 10–12 小时，10 分钟内吃完，从开始进食计时。患者餐初服用处方药。表 3 报告静脉血清葡萄糖均值及标准差。该研究仅有糖尿病组。",
+  "methodEn": "Fatema et al. (2011). Ten adults with type 2 diabetes, mean HbA1c 6.6%, fasted for 10–12 hours and finished eating within 10 minutes. Sampling was timed from initial intake. Participants took prescribed medication at the beginning of the meal. Table 3 reports venous serum glucose means and SDs. Only a diabetes cohort was enrolled.",
+  "foods": [
+    {
+      "zh": "蒸南瓜（孟加拉国试餐）",
+      "en": "Steamed pumpkin (Bangladesh trial)",
+      "n": 10,
+      "mean": [
+        7.5,
+        7.5,
+        8.4,
+        8.7,
+        8.5,
+        7.5,
+        7.0,
+        6.5,
+        6.3
+      ],
+      "sd": [
+        1.5,
+        1.3,
+        1.3,
+        1.3,
+        1.4,
+        1.7,
+        1.6,
+        1.5,
+        1.4
+      ],
+      "portionZh": "南瓜 258 克（烹调前称重），含 25 克可利用碳水，加水蒸 5 分钟，室温供餐",
+      "portionEn": "258 g pumpkin weighed before cooking, providing 25 g available carbohydrate, steamed with water for 5 minutes and served at room temperature",
+      "locatorZh": "Fatema 等（2011），第 4 页表 3 南瓜行的血清葡萄糖均值（mmol/L）；份量和蒸制方法见第 2 页。引言称水煮，具体制备方法称蒸制，本条采用方法章节描述。品种未注明。",
+      "locatorEn": "Fatema et al. (2011), p. 4, Table 3, Pumpkin row, serum glucose means in mmol/L. Portion and steaming method on p. 2. The introduction says boiled, while the preparation methods say steamed; this entry follows the methods. Cultivar unspecified.",
+      "shortcut": {
+        "zh": "南瓜",
+        "en": "Pumpkin"
+      }
+    }
+  ]
+});
