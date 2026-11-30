@@ -39,6 +39,10 @@ function browseCategory(group) {
     if (Object.hasOwn(foodCategories,row.category)) return row.category;
     if (sourceCategory[row.categoryEn]) return sourceCategory[row.categoryEn];
   }
+  // A documented mixed test meal can contain drink words in its exact title.
+  for (const {row} of group.series) {
+    if (Object.hasOwn(foodCategories,row.category)) return row.category;
+  }
   if (group.en && /^(maktoomi|khudri|nabtat-ali|um-kabar|ajwah|sabaka|ruthana|rashodia|wannanah|shishi|sukkary|shaqra)$/i.test(group.en) && group.rows.some(r=>r.source==="henry"&&r.region==="Saudi Arabia")) return "fruit";
   return browsePatterns.find(([,pattern])=>pattern.test(normalized(group.en)))?.[0]||"other";
 }

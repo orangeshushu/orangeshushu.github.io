@@ -146,12 +146,12 @@ function simulatorView() {
   }
   const ref=food[simState.cohort]||food.normal||food.t2d;
   const active=simState.cohort==="both"?[food.normal,food.t2d]:[ref];
-  const sourceNote=[
+  const sourceNote=[...new Set([
     active.some(e=>e.study.evidenceKind==="digitized")?t("原图读数为近似值。","Values read from the original graph are approximate."):"",
     ...active.filter(e=>!e.study.minutes.includes(60)).map(e=>simCohortLabel(e.cohort)+t("仅报告餐后 2 小时变化。"," reported only the 2-hour change.")),
     ...active.filter(e=>!e.study.minutes.includes(120)).map(e=>simCohortLabel(e.cohort)+t("末次采样为餐后 "+e.study.minutes.at(-1)+" 分钟。"," was sampled through "+e.study.minutes.at(-1)+" minutes.")),
     ...active.filter(e=>e.study.noteZh).map(e=>english?e.study.noteEn:zhStudyText(e.study.noteZh))
-  ].filter(Boolean).join(" ");
+  ].filter(Boolean))].join(" ");
   const sourceFigures=new Set(active.map(({row,study})=>evidenceForCurve(row,study).url));
   const figureUrl=sourceFigures.size===1?[...sourceFigures][0]:null;
   const figureLink=figureUrl && figureUrl!==ref.study.url
@@ -163,7 +163,7 @@ function simulatorView() {
     return '<button type="button" data-sim-shortcut="'+esc(f.key)+'" aria-pressed="'+(food.key===f.key&&simState.cohort===group)+'">'+esc(label)+' <small>'+ (group==="both"?t("双组","Both groups"):group==="t2d"?t("仅 2 型糖尿病组","Type 2 diabetes only"):t("仅无糖尿病组","Without diabetes only"))+'</small></button>';
   }).join("");
   $("work").innerHTML='<h2>'+t("餐后血糖模拟器","Post-meal glucose simulator")+'</h2><p class="sub">'+t("用同一个餐前值，看看不同研究人群吃同一份食物后的血糖变化。","Start from one pre-meal glucose value and explore how study groups responded to the same test portion.")+'</p>'+
-    '<div class="simShortcuts" role="group" aria-label="'+t("常见谷物和薯类","Frequently eaten grains and tubers")+'">'+quickLinks+'</div>'+
+    '<div class="simShortcuts" role="group" aria-label="'+t("研究试餐快捷选择","Study meal shortcuts")+'">'+quickLinks+'</div>'+
     '<div class="simLayout"><section class="simInputs"><label for="simGroup">'+t("研究人群","Study population")+'</label><select id="simGroup"><option value="both">'+t("两组对比","Compare both groups")+'</option><option value="normal">'+simCohortLabel("normal")+'</option><option value="t2d">'+simCohortLabel("t2d")+'</option></select>'+
     '<label for="simFood">'+t("食物与做法（"+eligible.length+" 种）","Food and preparation ("+eligible.length+")")+'</label><select id="simFood">'+simOptions(eligible)+'</select>'+
     '<p class="simPortion">'+t("研究份量 · ","Test portion · ")+esc(english?ref.row.portionEn:zhStudyText(ref.row.portionZh))+'</p>'+

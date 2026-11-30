@@ -1277,3 +1277,107 @@ window.atlasStapleStudies.push({
     }
   ]
 });
+
+// Khawaja et al. (2012): paired, same-portion mixed meal; see analysis/staple-sources.md.
+window.atlasStapleStudies.push(...[
+  {
+    "id": "lahore-chickpea-flatbread-2012-normal",
+    "pairId": "lahore-chickpea-flatbread-2012",
+    "noteZh": "混合试餐：包含奶茶；时间从吃完试餐起算。",
+    "noteEn": "Mixed test meal including milk tea; time is measured from meal completion.",
+    "en": "Lahore chickpea-flour flatbread trial (2012) · Normoglycaemic group",
+    "zh": "拉合尔鹰嘴豆粉薄饼试验（2012）· 无糖尿病组",
+    "url": "https://doi.org/10.1017/S0007114511007264",
+    "dataUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8DF8515D7D504D413C72774739BFD977/S0007114511007264a.pdf/div-class-title-glycaemic-insulin-and-ghrelin-responses-to-traditional-south-asian-flatbreads-in-diabetic-and-healthy-subjects-div.pdf#page=3",
+    "unit": "mmol/L",
+    "measure": "absolute",
+    "evidenceKind": "digitized",
+    "cohort": "normal",
+    "minutes": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      90,
+      120
+    ],
+    "methodZh": "12 名糖耐量正常成人，平均年龄 25.7 岁，平均体重指数 23.2。两组使用相同份量及配饮；这是巴基斯坦豆粉薄饼混合试餐，不能代表单吃鹰嘴豆或中国豆面饼。空腹 8 小时，15 分钟内吃完；时间从吃完试餐起算。这里只显示原研究前 120 分钟的实测组均值，由第 1812 页图 1 实心圆点数字化近似读取，保留 0.1 毫摩尔/升；未估算缺失点或标准误。两组年龄和体重指数不同，试餐顺序固定。",
+    "methodEn": "12 normoglycaemic adults; mean age 25.7 years and BMI 23.2. Both cohorts received the same portion and beverage. This Pakistani chickpea-flour flatbread mixed meal does not represent chickpeas eaten alone or a Chinese bean-flour pancake. After an 8-hour fast, meals were consumed within 15 minutes; post-meal time starts at meal completion. Only the first 120 minutes are shown, digitized from the filled-circle group-mean markers in Fig. 1, p. 1812, rounded to 0.1 mmol/L. No missing points or SEMs were estimated. Cohorts differed in age and BMI, and meal order was fixed.",
+    "foods": [
+      {
+        "en": "Chickpea flour chapatti with milk tea (Pakistan, 142 g bread)",
+        "category": "meal",
+        "zh": "鹰嘴豆粉薄饼配奶茶（巴基斯坦试餐，饼 142 克）",
+        "n": 12,
+        "mean": [
+          5.4,
+          6.8,
+          7.1,
+          6.5,
+          6.2,
+          5.7,
+          5.5
+        ],
+        "portionZh": "鹰嘴豆粉薄饼 142 克，配奶茶 250 毫升（含牛奶 30 毫升，以阿斯巴甜调甜）；饼约含可利用碳水 50 克",
+        "portionEn": "142 g chickpea flour chapatti plus 250 mL tea made with 30 mL milk and sweetened with aspartame; approximately 50 g available carbohydrate in the bread",
+        "locatorZh": "卡瓦贾等（2012），第 1811 页表 1 和第 1812 页方法及图 1a，鹰嘴豆粉薄饼实心圆点；原图近似读数，时间从吃完起算。",
+        "locatorEn": "Khawaja et al. (2012), p. 1811 Table 1 and p. 1812 methods / Fig. 1a, chickpea-flour chapatti filled circles; approximate digitization, time after meal completion.",
+        "shortcut": {
+          "zh": "鹰嘴豆粉薄饼配奶茶",
+          "en": "Chickpea flatbread + milk tea"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lahore-chickpea-flatbread-2012-t2d",
+    "pairId": "lahore-chickpea-flatbread-2012",
+    "noteZh": "混合试餐：包含奶茶；时间从吃完试餐起算。",
+    "noteEn": "Mixed test meal including milk tea; time is measured from meal completion.",
+    "en": "Lahore chickpea-flour flatbread trial (2012) · Type 2 diabetes group",
+    "zh": "拉合尔鹰嘴豆粉薄饼试验（2012）· 2 型糖尿病组",
+    "url": "https://doi.org/10.1017/S0007114511007264",
+    "dataUrl": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8DF8515D7D504D413C72774739BFD977/S0007114511007264a.pdf/div-class-title-glycaemic-insulin-and-ghrelin-responses-to-traditional-south-asian-flatbreads-in-diabetic-and-healthy-subjects-div.pdf#page=3",
+    "unit": "mmol/L",
+    "measure": "absolute",
+    "evidenceKind": "digitized",
+    "cohort": "t2d",
+    "minutes": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      90,
+      120
+    ],
+    "methodZh": "10 名仅以饮食控制的 2 型糖尿病成人，平均年龄 47.9 岁，平均体重指数 27.4。两组使用相同份量及配饮；这是巴基斯坦豆粉薄饼混合试餐，不能代表单吃鹰嘴豆或中国豆面饼。空腹 8 小时，15 分钟内吃完；时间从吃完试餐起算。这里只显示原研究前 120 分钟的实测组均值，由第 1812 页图 1 实心圆点数字化近似读取，保留 0.1 毫摩尔/升；未估算缺失点或标准误。两组年龄和体重指数不同，试餐顺序固定。",
+    "methodEn": "10 adults with diet-controlled type 2 diabetes; mean age 47.9 years and BMI 27.4. Both cohorts received the same portion and beverage. This Pakistani chickpea-flour flatbread mixed meal does not represent chickpeas eaten alone or a Chinese bean-flour pancake. After an 8-hour fast, meals were consumed within 15 minutes; post-meal time starts at meal completion. Only the first 120 minutes are shown, digitized from the filled-circle group-mean markers in Fig. 1, p. 1812, rounded to 0.1 mmol/L. No missing points or SEMs were estimated. Cohorts differed in age and BMI, and meal order was fixed.",
+    "foods": [
+      {
+        "en": "Chickpea flour chapatti with milk tea (Pakistan, 142 g bread)",
+        "category": "meal",
+        "zh": "鹰嘴豆粉薄饼配奶茶（巴基斯坦试餐，饼 142 克）",
+        "n": 10,
+        "mean": [
+          7.9,
+          9.6,
+          10.6,
+          11.5,
+          11.6,
+          11.5,
+          10.1
+        ],
+        "portionZh": "鹰嘴豆粉薄饼 142 克，配奶茶 250 毫升（含牛奶 30 毫升，以阿斯巴甜调甜）；饼约含可利用碳水 50 克",
+        "portionEn": "142 g chickpea flour chapatti plus 250 mL tea made with 30 mL milk and sweetened with aspartame; approximately 50 g available carbohydrate in the bread",
+        "locatorZh": "卡瓦贾等（2012），第 1811 页表 1 和第 1812 页方法及图 1b，鹰嘴豆粉薄饼实心圆点；原图近似读数，时间从吃完起算。",
+        "locatorEn": "Khawaja et al. (2012), p. 1811 Table 1 and p. 1812 methods / Fig. 1b, chickpea-flour chapatti filled circles; approximate digitization, time after meal completion.",
+        "shortcut": {
+          "zh": "鹰嘴豆粉薄饼配奶茶",
+          "en": "Chickpea flatbread + milk tea"
+        }
+      }
+    ]
+  }
+]);
